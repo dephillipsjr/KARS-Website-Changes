@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARS XPRESS | Same-Day Bumper, Dent, Wheel & Paint Repair | Ball Ground, GA</title>
+<style>
+:root {
+  --navy: #1a1a1a;
+  --navy-dark: #111111;
+  --navy-mid: #222222;
+  --teal: #CC2229;
+  --teal-light: #FDECEA;
+  --teal-mid: #991A20;
+  --gold: #CC2229;
+  --gold-light: #FDECEA;
+  --white: #ffffff;
+  --off-white: #F8F9FA;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-400: #9CA3AF;
+  --gray-600: #4B5563;
+  --gray-800: #1F2937;
+  --text: #1a1a2e;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* NAV */
+.nav{background:var(--navy);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px}
+.nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.nav-logo-text{color:#fff;font-size:18px;font-weight:800;letter-spacing:-0.3px}
+.nav-logo-text span{color:var(--teal)}
+.nav-tagline{color:rgba(255,255,255,0.4);font-size:10px;letter-spacing:0.5px;display:none}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{color:rgba(255,255,255,0.75);font-size:13px;padding:6px 10px;border-radius:var(--radius-sm);cursor:pointer;transition:color 0.15s,background 0.15s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-links .has-drop{position:relative}
+.nav-links .has-drop:hover .drop{display:block}
+.drop{display:none;position:absolute;top:100%;left:0;background:var(--navy-dark);border:0.5px solid rgba(255,255,255,0.12);border-radius:var(--radius);min-width:200px;padding:6px;z-index:200}
+.drop a{display:block;color:rgba(255,255,255,0.75);font-size:12px;padding:8px 12px;border-radius:6px}
+.drop a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.nav-cta{background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;border:none;white-space:nowrap;transition:background 0.15s}
+.nav-cta:hover{background:var(--teal-mid)}
+.mobile-menu-btn{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px}
+.mobile-nav{display:none;background:var(--navy-dark);border-top:1px solid rgba(255,255,255,0.08)}
+.mobile-nav a{display:block;color:rgba(255,255,255,0.8);font-size:14px;padding:12px 20px;border-bottom:0.5px solid rgba(255,255,255,0.06);cursor:pointer}
+.mobile-nav a:hover{color:#fff;background:rgba(255,255,255,0.05)}
+
+/* TRUST BAR */
+.trust-bar{background:#1a1a1a;padding:7px 20px}
+.trust-bar-inner{max-width:1100px;margin:0 auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.trust-item{color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.trust-item::before{content:'✓';font-size:11px;opacity:0.8}
+
+/* FLOATING CTA */
+.float-cta{position:fixed;bottom:20px;right:20px;z-index:200;background:var(--teal);color:#fff;padding:12px 18px;border-radius:50px;font-size:13px;font-weight:700;box-shadow:0 4px 20px rgba(204,34,41,0.35);cursor:pointer;display:flex;align-items:center;gap:8px;border:none;transition:background 0.15s,transform 0.15s}
+.float-cta:hover{background:var(--teal-mid);transform:translateY(-2px)}
+
+/* PAGE WRAPPER */
+.page{display:none}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:var(--navy);padding:56px 20px 48px}
+.hero-inner{max-width:1100px;margin:0 auto}
+.hero-eyebrow{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{color:#fff;font-size:38px;font-weight:800;line-height:1.15;margin-bottom:14px;max-width:600px}
+.hero h1 em{color:var(--teal);font-style:normal}
+.hero-sub{color:rgba(255,255,255,0.7);font-size:16px;line-height:1.65;margin-bottom:8px;max-width:520px}
+.hero-cities{color:var(--teal);font-size:12px;margin-bottom:24px;font-weight:500}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.btn-primary{background:var(--teal);color:#fff;font-size:14px;font-weight:700;padding:13px 22px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:background 0.15s}
+.btn-primary:hover{background:var(--teal-mid)}
+.btn-outline{background:transparent;color:#fff;font-size:14px;font-weight:700;padding:12px 22px;border-radius:var(--radius-sm);border:1.5px solid rgba(255,255,255,0.35);cursor:pointer;transition:border-color 0.15s,background 0.15s}
+.btn-outline:hover{border-color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.05)}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;padding-top:28px;border-top:1px solid rgba(255,255,255,0.12)}
+.stat-num{color:#fff;font-size:26px;font-weight:800}
+.stat-label{color:rgba(255,255,255,0.5);font-size:11px;margin-top:2px}
+
+/* SECTION SHARED */
+.section{padding:52px 20px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{color:var(--teal);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.section h2{color:var(--navy);font-size:28px;font-weight:800;margin-bottom:6px;line-height:1.2}
+.section-sub{color:var(--gray-600);font-size:15px;margin-bottom:28px;max-width:540px}
+.section-gray{background:var(--gray-100)}
+.section-navy{background:var(--navy)}
+.section-navy .section-eyebrow{color:var(--teal)}
+.section-navy h2{color:#fff}
+.section-navy .section-sub{color:rgba(255,255,255,0.6)}
+
+/* SERVICE CARDS GRID */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.svc-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px 16px;cursor:pointer;transition:border-color 0.15s,transform 0.15s}
+.svc-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.svc-icon{width:42px;height:42px;background:var(--teal-light);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
+.svc-card h3{color:var(--navy);font-size:14px;font-weight:700;margin-bottom:5px}
+.svc-card p{color:var(--gray-600);font-size:12px;line-height:1.5}
+.svc-card-link{color:var(--teal);font-size:12px;font-weight:700;margin-top:10px;display:inline-block}
+
+/* DIFFERENTIATORS */
+.diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.diff-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:22px}
+.diff-icon{font-size:26px;margin-bottom:10px}
+.diff-card h3{color:var(--navy);font-size:15px;font-weight:700;margin-bottom:6px}
+.diff-card p{color:var(--gray-600);font-size:13px;line-height:1.6}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.review-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:18px}
+.stars{color:#D4880A;font-size:13px;letter-spacing:1px;margin-bottom:8px}
+.review-card p{color:rgba(255,255,255,0.82);font-size:13px;line-height:1.65;margin-bottom:10px;font-style:italic}
+.review-author{color:rgba(255,255,255,0.4);font-size:11px}
+.review-summary{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.review-big{color:#fff;font-size:48px;font-weight:800;line-height:1}
+.review-meta p{color:rgba(255,255,255,0.5);font-size:12px;margin-top:3px}
+
+/* CITIES */
+.cities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.city-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:12px 14px;display:flex;align-items:center;gap:10px}
+.city-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;flex-shrink:0}
+.city-card h4{font-size:13px;font-weight:700;color:var(--navy)}
+.city-card p{font-size:11px;color:var(--gray-400)}
+
+/* PHOTO CTA BAND */
+.photo-band{background:var(--teal);padding:36px 20px}
+.photo-band-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.photo-band h2{color:#fff;font-size:24px;font-weight:800;margin-bottom:5px}
+.photo-band p{color:rgba(255,255,255,0.8);font-size:14px}
+.btn-white{background:#fff;color:var(--teal);font-size:14px;font-weight:700;padding:13px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:background 0.15s;white-space:nowrap}
+.btn-white:hover{background:var(--teal-light)}
+
+/* FOOTER */
+footer{background:var(--navy-dark);padding:44px 20px 24px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.footer-logo{color:#fff;font-size:20px;font-weight:800;margin-bottom:10px}
+.footer-logo span{color:var(--teal)}
+.footer p,.footer-links a{color:rgba(255,255,255,0.45);font-size:12px;line-height:2}
+.footer-col h4{color:#fff;font-size:13px;font-weight:700;margin-bottom:10px}
+.footer-links{display:flex;flex-direction:column}
+.footer-links a{cursor:pointer;transition:color 0.15s}
+.footer-links a:hover{color:rgba(255,255,255,0.8)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-bottom p{color:rgba(255,255,255,0.25);font-size:11px}
+.footer-kw{color:rgba(255,255,255,0.18);font-size:10px}
+
+/* SERVICE PAGE HERO */
+.svc-hero{background:var(--navy);padding:48px 20px 40px}
+.svc-hero-inner{max-width:1100px;margin:0 auto}
+.breadcrumb{color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:14px}
+.breadcrumb span{color:var(--teal)}
+.svc-hero h1{color:#fff;font-size:34px;font-weight:800;line-height:1.2;margin-bottom:12px;max-width:600px}
+.svc-hero .hero-sub{color:rgba(255,255,255,0.7);font-size:15px;margin-bottom:20px;max-width:500px}
+.svc-hero-cities{color:var(--teal);font-size:11px;margin-bottom:22px}
+
+/* SERVICE PAGE CONTENT */
+.svc-intro{padding:44px 20px}
+.svc-intro-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.svc-body h2{color:var(--navy);font-size:22px;font-weight:800;margin-bottom:12px}
+.svc-body p{color:var(--gray-600);font-size:14px;line-height:1.75;margin-bottom:14px}
+.svc-body h3{color:var(--navy);font-size:16px;font-weight:700;margin:20px 0 8px}
+.svc-sidebar{background:var(--teal-light);border:1px solid #9FE1CB;border-radius:var(--radius);padding:22px}
+.svc-sidebar h3{color:var(--teal-mid);font-size:14px;font-weight:700;margin-bottom:12px}
+.svc-sidebar ul{list-style:none;padding:0}
+.svc-sidebar ul li{color:var(--teal-mid);font-size:13px;padding:5px 0;border-bottom:0.5px solid rgba(15,110,86,0.15);display:flex;align-items:center;gap:8px}
+.svc-sidebar ul li::before{content:'✓';font-weight:700;color:var(--teal)}
+.svc-sidebar .cta-box{background:var(--navy);border-radius:var(--radius-sm);padding:16px;margin-top:16px;text-align:center}
+.svc-sidebar .cta-box p{color:rgba(255,255,255,0.7);font-size:12px;margin-bottom:10px}
+.svc-sidebar .cta-box button{background:var(--teal);color:#fff;border:none;padding:10px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;width:100%}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--gray-200);padding:16px 0;cursor:pointer}
+.faq-q{color:var(--navy);font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.faq-q::after{content:'+';font-size:18px;color:var(--teal);transition:transform 0.2s}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{color:var(--gray-600);font-size:13px;line-height:1.7;margin-top:10px;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* CONTACT PAGE */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.contact-form{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:28px}
+.contact-form h2{color:var(--navy);font-size:22px;font-weight:800;margin-bottom:6px}
+.contact-form p{color:var(--gray-600);font-size:13px;margin-bottom:20px}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;color:var(--navy);font-size:12px;font-weight:600;margin-bottom:5px}
+.form-row input,.form-row select,.form-row textarea{width:100%;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--text);background:#fff;font-family:inherit;outline:none;transition:border-color 0.15s}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--teal)}
+.form-row textarea{height:90px;resize:vertical}
+.contact-info{padding:4px}
+.info-card{background:var(--navy);border-radius:var(--radius);padding:24px;margin-bottom:14px}
+.info-card h3{color:#fff;font-size:15px;font-weight:700;margin-bottom:12px}
+.info-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.info-icon{color:var(--teal);font-size:16px;margin-top:1px;flex-shrink:0}
+.info-row p{color:rgba(255,255,255,0.7);font-size:13px;line-height:1.5}
+.info-row strong{color:#fff}
+.steps-card{background:var(--teal-light);border:1px solid #9FE1CB;border-radius:var(--radius);padding:22px}
+.steps-card h3{color:var(--teal-mid);font-size:14px;font-weight:700;margin-bottom:14px}
+.step-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.step-num{width:24px;height:24px;background:var(--teal);border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-row p{color:var(--teal-mid);font-size:13px;line-height:1.5}
+.success-msg{background:var(--teal-light);border:1px solid var(--teal);border-radius:var(--radius-sm);padding:14px;text-align:center;display:none;color:var(--teal-mid);font-size:14px;font-weight:600;margin-top:12px}
+
+/* BEFORE/AFTER GALLERY */
+.ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ba-card{background:var(--gray-100);border-radius:var(--radius);overflow:hidden}
+.ba-images{display:grid;grid-template-columns:1fr 1fr;height:140px;gap:0}
+.ba-img-before{background:var(--gray-400);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;position:relative}
+.ba-img-after{background:var(--teal-mid);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.8);font-size:12px;font-weight:700}
+.ba-label{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,0.5);color:#fff;font-size:10px;padding:2px 6px;border-radius:3px}
+.ba-info{padding:12px}
+.ba-info h4{color:var(--navy);font-size:13px;font-weight:700;margin-bottom:3px}
+.ba-info p{color:var(--gray-600);font-size:11px}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  .nav-links,.nav-tagline{display:none}
+  .mobile-menu-btn{display:block}
+  .hero h1{font-size:26px}
+  .svc-hero h1{font-size:24px}
+  .section h2{font-size:22px}
+  .svc-intro-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .stat-num{font-size:20px}
+}
+@media(max-width:500px){
+  .hero-btns{flex-direction:column}
+  .photo-band-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="nav-logo-text">KARS<span>XPRESS</span></div>
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <div class="has-drop">
+        <a>Services ▾</a>
+        <div class="drop">
+          <a onclick="showPage('bumper')">Bumper repair</a>
+          <a onclick="showPage('wheel')">Wheel repair</a>
+          <a onclick="showPage('dent')">Dent repair</a>
+          <a onclick="showPage('scratch')">Scratch &amp; paint</a>
+          <a onclick="showPage('headlight')">Headlight restoration</a>
+          <a onclick="showPage('interior')">Interior repair</a>
+        </div>
+      </div>
+      <a onclick="showPage('home')" style="cursor:pointer">Gallery</a>
+      <a onclick="showPage('home')" style="cursor:pointer">About</a>
+      <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    </div>
+    <button class="nav-cta" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+    <button class="mobile-menu-btn" onclick="toggleMobile()" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a onclick="showPage('home');toggleMobile()">Home</a>
+    <a onclick="showPage('bumper');toggleMobile()">Bumper repair</a>
+    <a onclick="showPage('wheel');toggleMobile()">Wheel repair</a>
+    <a onclick="showPage('dent');toggleMobile()">Dent repair</a>
+    <a onclick="showPage('scratch');toggleMobile()">Scratch &amp; paint</a>
+    <a onclick="showPage('headlight');toggleMobile()">Headlight restoration</a>
+    <a onclick="showPage('interior');toggleMobile()">Interior repair</a>
+    <a onclick="window.open('https://quotes.karsxpress.com/new-request','_blank');toggleMobile()">Free Quote</a>
+  </div>
+</nav>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">Same-day service available</div>
+    <div class="trust-item">30–60% less than body shops</div>
+    <div class="trust-item">200+ five-star Google reviews</div>
+    <div class="trust-item">Dealership-trained technicians</div>
+  </div>
+</div>
+
+<!-- FLOATING CTA -->
+<button class="float-cta" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+
+<!-- ═══════════════════════════════════════════ HOME PAGE -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Ball Ground, GA · North Metro Atlanta</div>
+      <h1>Same-Day <em>Bumper, Dent, Wheel</em> &amp; Paint Repair</h1>
+      <div class="hero-sub">The same quality our technicians deliver to dealerships every day — now available to you directly. Most repairs completed while you wait.</div>
+      <div class="hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell · Acworth · Milton · Cherokee County</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">200+</div><div class="stat-label">Google reviews</div></div>
+        <div><div class="stat-num">Same day</div><div class="stat-label">most repairs</div></div>
+        <div><div class="stat-num">30–60%</div><div class="stat-label">less than body shops</div></div>
+        <div><div class="stat-num">15+ yrs</div><div class="stat-label">dealership experience</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">Our services</div>
+      <h2>What can we fix for you?</h2>
+      <div class="section-sub">Click any service to learn more, see examples, and get pricing guidance.</div>
+      <div class="services-grid">
+        <div class="svc-card" onclick="showPage('bumper')">
+          <div class="svc-icon">🚗</div>
+          <h3>Bumper repair</h3>
+          <p>Scratches, scuffs, paint transfer, parking damage</p>
+          <span class="svc-card-link">Learn more →</span>
+        </div>
+        <div class="svc-card" onclick="showPage('wheel')">
+          <div class="svc-icon">⚙️</div>
+          <h3>Wheel repair</h3>
+          <p>Curb rash, scratches, alloy refinishing</p>
+          <span class="svc-card-link">Learn more →</span>
+        </div>
+        <div class="svc-card" onclick="showPage('dent')">
+          <div class="svc-icon">🔧</div>
+          <h3>Dent repair</h3>
+          <p>Door dings, hail damage, parking lot dents</p>
+          <span class="svc-card-link">Learn more →</span>
+        </div>
+        <div class="svc-card" onclick="showPage('scratch')">
+          <div class="svc-icon">🎨</div>
+          <h3>Scratch &amp; paint</h3>
+          <p>Rock chips, deep scratches, paint transfer</p>
+          <span class="svc-card-link">Learn more →</span>
+        </div>
+        <div class="svc-card" onclick="showPage('interior')">
+          <div class="svc-icon">🪑</div>
+          <h3>Interior repair</h3>
+          <p>Leather, vinyl, carpet, dashboard, odor removal</p>
+          <span class="svc-card-link">Learn more →</span>
+        </div>
+        <div class="svc-card" onclick="showPage('headlight')">
+          <div class="svc-icon">💡</div>
+          <h3>Headlight restoration</h3>
+          <p>Cloudy, yellowed, oxidized headlight lenses</p>
+          <span class="svc-card-link">Learn more →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-band">
+    <div class="photo-band-inner">
+      <div>
+        <h2>Get your free quote</h2>
+        <p>Get a free quote — no appointment needed.</p>
+      </div>
+      <button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+    </div>
+  </div>
+
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Why KARS XPRESS</div>
+      <h2>The quality your car deserves. The price that makes sense.</h2>
+      <div class="section-sub">We spent 15+ years perfecting our craft conditioning vehicles for North Georgia's top dealerships. That same expertise, attention to detail, and professional standard now works for you.</div>
+      <div class="diff-grid">
+        <div class="diff-card">
+          <div class="diff-icon">⚡</div>
+          <h3>Same-day repairs</h3>
+          <p>Most cosmetic repairs are completed while you wait — not days or weeks like a traditional body shop.</p>
+        </div>
+        <div class="diff-card">
+          <div class="diff-icon">💰</div>
+          <h3>Honest value, every time</h3>
+          <p>We believe in recommending what's actually right for your vehicle — not the most expensive option. Our repair-first approach means you only pay for what you truly need, with no surprises.</p>
+        </div>
+        <div class="diff-card">
+          <div class="diff-icon">🏭</div>
+          <h3>Dealership trained</h3>
+          <p>Our technicians have prepared thousands of vehicles to dealership presentation standards — the highest bar in the industry. Every repair we do for you is held to that same standard.</p>
+        </div>
+        <div class="diff-card">
+          <div class="diff-icon">📷</div>
+          <h3>Text for estimate</h3>
+          <p>Send us photos and get a fast, honest estimate without leaving your home. No pressure, no runaround.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-navy">
+    <div class="section-inner">
+      <div class="review-summary">
+        <div class="review-big">4.9</div>
+        <div>
+          <div style="color:#D4880A;font-size:18px;letter-spacing:2px">★★★★★</div>
+          <div class="review-meta"><p>200+ Google reviews · Ball Ground, GA</p></div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Saved me thousands compared to a body shop. Completed same day. Looks factory new. Can't recommend enough."</p>
+          <div class="review-author">— Canton, GA</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Wheel had bad curb rash all around the lip. They made it look brand new. Fast and half the price I expected."</p>
+          <div class="review-author">— Woodstock, GA</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Backed into a pole — bumper was a mess. Dropped it off, picked it up 4 hours later. Incredible quality work."</p>
+          <div class="review-author">— Alpharetta, GA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-eyebrow">Service area</div>
+      <h2>Serving North Georgia</h2>
+      <div class="section-sub">Located in Ball Ground. We serve customers from across Cherokee, Forsyth, Fulton, Pickens, and Cobb counties.</div>
+      <div class="cities-grid">
+        <div class="city-card"><div class="city-dot"></div><div><h4>Ball Ground</h4><p>Home location</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Canton</h4><p>Cherokee County</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Woodstock</h4><p>Cherokee County</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Jasper</h4><p>Pickens County</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Alpharetta</h4><p>Fulton County</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Cumming</h4><p>Forsyth County</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Roswell</h4><p>Fulton County</p></div></div>
+        <div class="city-card"><div class="city-dot"></div><div><h4>Acworth</h4><p>Cobb County</p></div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ═══════════════════════════════════════════ BUMPER REPAIR -->
+<div class="page" id="page-bumper">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span> / Bumper Repair</div>
+      <h1>Same-Day Bumper Repair in Ball Ground, GA</h1>
+      <div class="hero-sub">Professional bumper repair serving Ball Ground, Canton, Woodstock, Jasper, Alpharetta and North Georgia. Repair — don't replace.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell · Acworth</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-intro">
+    <div class="svc-intro-inner">
+      <div class="svc-body">
+        <h2>Professional bumper repair — quality work, honest pricing</h2>
+        <p>A damaged bumper can make an otherwise great vehicle look neglected and hurt its resale value. Whether you've backed into a pole, scraped a parking block, or got tagged in a parking lot, KARS XPRESS provides same-day bumper repair in Ball Ground with the same professional standard our technicians deliver to dealerships every day — at a price that makes sense for a cosmetic repair.</p>
+        <p>Unlike body shops that often recommend full bumper replacement — driving your bill into the hundreds or thousands — our technicians evaluate every repair individually and recommend the most affordable option. In most cases, we can restore your bumper to a clean, professional appearance the same day.</p>
+        <h3>Common bumper damage we repair</h3>
+        <p><strong>Paint scratches &amp; scuffs</strong> — Surface-level scratches and paint transfer from parking lot incidents, curbs, and drive-thrus.</p>
+        <p><strong>Deep scratches &amp; gouges</strong> — More significant paint damage that penetrates deeper layers of the finish.</p>
+        <p><strong>Paint transfer</strong> — Foreign paint left behind when your bumper contacts another vehicle or object. Often more removable than it appears.</p>
+        <p><strong>Bumper scrapes</strong> — Scrapes from parking blocks, curbs, or low obstacles that leave scuffs and raw plastic.</p>
+        <p><strong>Minor cracks</strong> — Depending on severity and location, many minor cracks can be repaired rather than requiring a full replacement.</p>
+        <h3>Why repair instead of replace?</h3>
+        <p>Modern bumper replacement costs can easily reach $500–$1,500 or more once you factor in parts, labor, paint, and calibration. Our repair process restores the appearance for significantly less — while keeping the original factory bumper intact, which is always better for fit and finish than an aftermarket replacement.</p>
+        <div class="ba-grid" style="margin-top:16px">
+          <div class="ba-card">
+            <div class="ba-images">
+              <div class="ba-img-before" style="background:#9CA3AF;flex-direction:column;gap:4px"><div style="font-size:28px">🚗</div><div class="ba-label">Before</div></div>
+              <div class="ba-img-after" style="flex-direction:column;gap:4px"><div style="font-size:28px">✨</div><div style="font-size:11px;color:rgba(255,255,255,0.9)">After</div></div>
+            </div>
+            <div class="ba-info"><h4>Rear bumper — paint transfer &amp; scratch</h4><p>Canton, GA · Same day</p></div>
+          </div>
+          <div class="ba-card">
+            <div class="ba-images">
+              <div class="ba-img-before" style="background:#9CA3AF;flex-direction:column;gap:4px"><div style="font-size:28px">💥</div><div class="ba-label">Before</div></div>
+              <div class="ba-img-after" style="flex-direction:column;gap:4px"><div style="font-size:28px">✨</div><div style="font-size:11px;color:rgba(255,255,255,0.9)">After</div></div>
+            </div>
+            <div class="ba-info"><h4>Front bumper scuff &amp; paint</h4><p>Woodstock, GA · Same day</p></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="svc-sidebar">
+          <h3>Bumper repair includes:</h3>
+          <ul>
+            <li>Paint scratch removal</li>
+            <li>Paint transfer removal</li>
+            <li>Scuff &amp; scuff repair</li>
+            <li>Minor bumper crack repair</li>
+            <li>Professional color matching</li>
+            <li>Clear coat application</li>
+            <li>Same-day completion</li>
+          </ul>
+          <div class="cta-box">
+            <p>Get a free quote online</p>
+            <button onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Common questions</div>
+      <h2>Bumper repair FAQ</h2>
+      <div id="faq-bumper">
+        <div class="faq-item"><div class="faq-q">How much does bumper repair cost?</div><div class="faq-a">Cost varies based on the size, depth, and type of damage. Minor scuffs and paint transfer may be significantly less than deeper scratches or cracks. Contact us with photos for a specific estimate — we aim to be honest and upfront about cost before starting any work.</div></div>
+        <div class="faq-item"><div class="faq-q">Can my bumper be repaired instead of replaced?</div><div class="faq-a">In most cases involving cosmetic damage — scratches, scuffs, paint transfer, and minor cracks — yes. We'll tell you honestly if we believe replacement is a better option. Our goal is to save you money, not upsell unnecessary work.</div></div>
+        <div class="faq-item"><div class="faq-q">How long does bumper repair take?</div><div class="faq-a">Most bumper repairs are completed the same day. Depending on damage severity and current workload, many repairs are done in 2–5 hours.</div></div>
+        <div class="faq-item"><div class="faq-q">Will the paint match perfectly?</div><div class="faq-a">Our technicians use professional color-matching techniques to blend repaired areas with the surrounding paint. Results vary by vehicle, paint condition, and damage type, but our goal is always a natural, seamless finish.</div></div>
+        <div class="faq-item"><div class="faq-q">Do you work on all makes and models?</div><div class="faq-a">Yes. We service all domestic and foreign vehicles. Our technicians have worked on everything from economy cars to luxury vehicles and trucks.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-band"><div class="photo-band-inner"><div><h2>Ready to get your bumper fixed?</h2><p>Get a free quote and our technicians will review your damage and be in touch.</p></div><button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button></div></div>
+</div><!-- /bumper -->
+
+<!-- ═══════════════════════════════════════════ WHEEL REPAIR -->
+<div class="page" id="page-wheel">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span> / Wheel Repair</div>
+      <h1>Wheel Repair &amp; Curb Rash Repair in Ball Ground, GA</h1>
+      <div class="hero-sub">Professional wheel and rim repair serving Ball Ground, Canton, Woodstock and North Georgia. Repair curb rash, scratches, and alloy damage without replacement.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell · Acworth</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-intro">
+    <div class="svc-intro-inner">
+      <div class="svc-body">
+        <h2>Wheel repair &amp; curb rash — fix it, don't replace it</h2>
+        <p>Curb rash and wheel damage are among the most common cosmetic issues we see. Scraping a curb while parking, catching the edge of a drive-thru, or brushing against a parking block can leave scratches, gouges, and missing paint along the rim — making a great-looking vehicle look rough.</p>
+        <p>The good news: most cosmetic wheel damage can be professionally repaired for a fraction of the cost of a new wheel. Modern alloy wheels can cost $300–$800+ each to replace. Our repair process restores the appearance at significantly lower cost, usually the same day.</p>
+        <h3>Types of wheel damage we repair</h3>
+        <p><strong>Curb rash</strong> — Scratches and gouges along the outer lip of the wheel from parallel parking, drive-thrus, and tight turns. Our most common wheel repair.</p>
+        <p><strong>Scratches &amp; scuffs</strong> — Surface-level cosmetic damage from road debris, curbs, and daily driving.</p>
+        <p><strong>Paint damage</strong> — Chipped, scratched, or faded painted wheel surfaces.</p>
+        <p><strong>Clear coat failure</strong> — Cloudy or peeling clear coat that makes wheels look old and worn.</p>
+        <p><strong>Wheel refinishing</strong> — Full cosmetic refinish to restore the original finish or update the wheel's appearance.</p>
+        <h3>Does wheel damage hurt resale value?</h3>
+        <p>Absolutely. Wheels are one of the first things potential buyers and dealership trade-in appraisers notice. Clean, undamaged wheels can meaningfully improve trade-in offers and private sale prices. Many customers find that repairing all four wheels improves their vehicle's overall appearance more than any other single cosmetic repair.</p>
+        <div class="ba-grid" style="margin-top:16px">
+          <div class="ba-card">
+            <div class="ba-images">
+              <div class="ba-img-before" style="background:#9CA3AF;flex-direction:column;gap:4px"><div style="font-size:28px">⚙️</div><div class="ba-label">Before</div></div>
+              <div class="ba-img-after" style="flex-direction:column;gap:4px"><div style="font-size:28px">✨</div><div style="font-size:11px;color:rgba(255,255,255,0.9)">After</div></div>
+            </div>
+            <div class="ba-info"><h4>Alloy wheel — heavy curb rash</h4><p>Alpharetta, GA · Same day</p></div>
+          </div>
+          <div class="ba-card">
+            <div class="ba-images">
+              <div class="ba-img-before" style="background:#9CA3AF;flex-direction:column;gap:4px"><div style="font-size:28px">🔩</div><div class="ba-label">Before</div></div>
+              <div class="ba-img-after" style="flex-direction:column;gap:4px"><div style="font-size:28px">✨</div><div style="font-size:11px;color:rgba(255,255,255,0.9)">After</div></div>
+            </div>
+            <div class="ba-info"><h4>Painted wheel refinish</h4><p>Canton, GA · Same day</p></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="svc-sidebar">
+          <h3>Wheel repair includes:</h3>
+          <ul>
+            <li>Curb rash repair</li>
+            <li>Scratch &amp; scuff repair</li>
+            <li>Paint chip repair</li>
+            <li>Clear coat restoration</li>
+            <li>Alloy wheel refinishing</li>
+            <li>Color matching</li>
+            <li>Same-day completion</li>
+          </ul>
+          <div class="cta-box">
+            <p>Get a free quote online</p>
+            <button onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Common questions</div>
+      <h2>Wheel repair FAQ</h2>
+      <div id="faq-wheel">
+        <div class="faq-item"><div class="faq-q">Can curb rash be repaired?</div><div class="faq-a">Yes — in most cases. Curb rash is one of the most common wheel repairs we perform. The extent of the damage affects the cost and outcome, but most cosmetic curb damage can be professionally repaired and refinished to look significantly better.</div></div>
+        <div class="faq-item"><div class="faq-q">Is it cheaper to repair or replace a wheel?</div><div class="faq-a">Repair is almost always significantly cheaper for cosmetic damage. New alloy wheels typically run $200–$800+ each. Our repair process costs considerably less and keeps the original factory wheel — which always fits and finishes better than an aftermarket replacement.</div></div>
+        <div class="faq-item"><div class="faq-q">How long does wheel repair take?</div><div class="faq-a">Most single-wheel repairs are completed the same day. Multiple wheels may require more time. We'll give you a realistic timeline when you bring the vehicle in or send photos.</div></div>
+        <div class="faq-item"><div class="faq-q">Do you repair all wheel types?</div><div class="faq-a">We repair most alloy and painted wheels. Contact us with photos of your specific wheel and damage so we can give you an accurate assessment.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-band"><div class="photo-band-inner"><div><h2>Ready to get your wheels looking great again?</h2><p>Get a free quote and our technicians will review your damage and be in touch.</p></div><button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button></div></div>
+</div><!-- /wheel -->
+
+<!-- ═══════════════════════════════════════════ DENT REPAIR -->
+<div class="page" id="page-dent">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span> / Dent Repair</div>
+      <h1>Paintless Dent Repair in Ball Ground, GA</h1>
+      <div class="hero-sub">Professional dent repair and PDR serving Ball Ground, Canton, Woodstock and North Georgia. Door dings, hail damage, parking lot dents.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell · Acworth</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-intro">
+    <div class="svc-intro-inner">
+      <div class="svc-body">
+        <h2>Dent repair — no sanding, no filler, no repainting required</h2>
+        <p>Dents and dings happen in an instant. A shopping cart, a car door, a hailstorm, or a parking lot fender-bender — even minor dents affect the appearance and value of your vehicle. KARS XPRESS provides professional dent repair for customers throughout North Georgia, with most repairs completed the same day.</p>
+        <h3>What is paintless dent repair (PDR)?</h3>
+        <p>Paintless Dent Repair is a specialized technique that removes certain dents from vehicle body panels without sanding, filling, or repainting. Our technicians use professional tools to carefully reshape the damaged metal back toward its original position — preserving the factory paint and finish.</p>
+        <p>PDR is ideal for: door dings, small dents with no paint damage, hail damage, and minor creases where the paint is intact. Not all dents qualify for PDR — we'll evaluate your specific damage and recommend the best repair approach honestly.</p>
+        <h3>Common dent damage we repair</h3>
+        <p><strong>Door dings</strong> — The most common dent we see. Adjacent car doors in parking lots leave small, round indentations that PDR handles well.</p>
+        <p><strong>Hail damage</strong> — Georgia weather can leave dozens of small dents across a vehicle. Depending on severity, PDR may restore much of the appearance.</p>
+        <p><strong>Shopping cart damage</strong> — Cart impacts typically leave clean dents that are excellent PDR candidates.</p>
+        <p><strong>Minor creases</strong> — Not all dents are round. Crease damage requires specialized technique and experience.</p>
+        <p><strong>Parking lot impacts</strong> — Minor collisions in parking lots often leave dents that don't require paint work.</p>
+        <h3>Why repair dents sooner rather than later</h3>
+        <p>Even small dents can attract attention when you're selling or trading a vehicle. Dealership appraisers and private buyers notice body condition immediately. Professional repair typically increases trade-in value by more than the repair costs — and a clean, dent-free vehicle simply looks better every day.</p>
+      </div>
+      <div>
+        <div class="svc-sidebar">
+          <h3>Dent repair includes:</h3>
+          <ul>
+            <li>Paintless dent repair (PDR)</li>
+            <li>Door ding removal</li>
+            <li>Hail damage repair</li>
+            <li>Shopping cart dent repair</li>
+            <li>Minor crease repair</li>
+            <li>Factory paint preservation</li>
+            <li>Same-day on most repairs</li>
+          </ul>
+          <div class="cta-box">
+            <p>Get a free quote online</p>
+            <button onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Common questions</div>
+      <h2>Dent repair FAQ</h2>
+      <div id="faq-dent">
+        <div class="faq-item"><div class="faq-q">Can all dents be repaired with PDR?</div><div class="faq-a">No — and we'll be honest with you about that. The size, location, depth, and condition of the paint all determine whether PDR is appropriate. Dents with paint cracking, very sharp edges, or in certain locations may require traditional repair methods. We evaluate every vehicle individually.</div></div>
+        <div class="faq-item"><div class="faq-q">How long does dent repair take?</div><div class="faq-a">Many minor dent repairs — door dings, shopping cart impacts, small hail dents — can be completed the same day, sometimes in 1–2 hours. More extensive hail damage or multiple dents may take longer.</div></div>
+        <div class="faq-item"><div class="faq-q">Is dent repair cheaper than body shop work?</div><div class="faq-a">Typically yes, especially for PDR-eligible dents. Traditional body shop repairs often involve sanding, filler, and paint — significantly increasing cost. When PDR is appropriate, it's usually faster and more affordable.</div></div>
+        <div class="faq-item"><div class="faq-q">Will the repair be noticeable?</div><div class="faq-a">Our goal is always to restore the panel to as close to original condition as possible. PDR results vary by damage type, but in most cases the repaired area is significantly improved or undetectable.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-band"><div class="photo-band-inner"><div><h2>Got a dent we can fix?</h2><p>Get a free quote and our technicians will review the damage and let you know what's possible.</p></div><button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button></div></div>
+</div><!-- /dent -->
+
+<!-- ═══════════════════════════════════════════ SCRATCH & PAINT -->
+<div class="page" id="page-scratch">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span> / Scratch &amp; Paint Repair</div>
+      <h1>Auto Scratch &amp; Paint Repair in Ball Ground, GA</h1>
+      <div class="hero-sub">Professional scratch repair and paint repair serving Ball Ground, Canton, Woodstock and North Georgia. Surface scratches, deep scratches, paint chips, and paint transfer.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell · Acworth</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-intro">
+    <div class="svc-intro-inner">
+      <div class="svc-body">
+        <h2>Scratch repair that looks like it never happened</h2>
+        <p>Scratches and paint damage are the most visible cosmetic issues on any vehicle — and they happen to everyone. Shopping carts, car washes, keys, road debris, minor parking lot contacts — even everyday driving leaves marks over time. KARS XPRESS specializes in professional scratch and paint repair that restores your vehicle's appearance without the cost of a full body shop repair.</p>
+        <h3>Types of paint damage we repair</h3>
+        <p><strong>Surface scratches</strong> — Scratches in the clear coat or upper paint layers. Often caused by car washes, brushes, tree branches, or light contact. Many can be corrected without repainting.</p>
+        <p><strong>Deep scratches</strong> — Scratches that penetrate through the paint to the primer or bare metal. These require more involved repair but can still be addressed at significantly lower cost than a body shop.</p>
+        <p><strong>Paint transfer</strong> — When another vehicle, shopping cart, pole, or wall leaves paint on your car. Often looks worse than it is — much of the foreign paint can be removed to reveal less damage underneath.</p>
+        <p><strong>Paint chips</strong> — Rock chips, door edge chips, and small paint impacts. Left untreated, these can develop rust and worsen over time.</p>
+        <p><strong>Bumper scrapes</strong> — Scrapes from parking blocks, curbs, and low obstacles that remove paint and sometimes damage the plastic underneath.</p>
+        <h3>Professional color matching</h3>
+        <p>Modern vehicle paint colors are complex — metallic, pearl, multi-stage, and factory-blended finishes all present matching challenges. Our technicians use professional color-matching processes to ensure repaired areas blend naturally with the surrounding paint. We're honest about what's achievable and won't overpromise on difficult colors or older vehicles with oxidized paint.</p>
+      </div>
+      <div>
+        <div class="svc-sidebar">
+          <h3>Scratch &amp; paint repair includes:</h3>
+          <ul>
+            <li>Surface scratch correction</li>
+            <li>Deep scratch repair</li>
+            <li>Paint transfer removal</li>
+            <li>Rock chip repair</li>
+            <li>Bumper scrape repair</li>
+            <li>Professional color matching</li>
+            <li>Clear coat application</li>
+          </ul>
+          <div class="cta-box">
+            <p>Get a free quote online</p>
+            <button onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Common questions</div>
+      <h2>Scratch &amp; paint repair FAQ</h2>
+      <div id="faq-scratch">
+        <div class="faq-item"><div class="faq-q">Can scratches be completely removed?</div><div class="faq-a">It depends on the depth and type of scratch. Surface scratches in the clear coat can often be fully corrected. Deeper scratches that reach the paint or primer can be significantly improved but may not be 100% invisible. We'll be honest about expected results before starting work.</div></div>
+        <div class="faq-item"><div class="faq-q">Is scratch repair cheaper than repainting a panel?</div><div class="faq-a">Typically yes. Localized scratch repair addresses just the damaged area rather than refinishing an entire panel. When the damage allows for spot repair, costs are considerably lower than a full paint job.</div></div>
+        <div class="faq-item"><div class="faq-q">Can paint transfer be removed?</div><div class="faq-a">Often yes. Paint transfer from shopping carts, other vehicles, or objects frequently looks worse than the underlying damage. In many cases, we can remove the foreign paint and find that the original surface has minimal damage.</div></div>
+        <div class="faq-item"><div class="faq-q">Will the paint match?</div><div class="faq-a">We use professional color-matching techniques to achieve the best possible match. Exact matches can be challenging with certain colors, metallic finishes, or older vehicles. We'll let you know upfront if your vehicle's color presents any particular challenges.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-band"><div class="photo-band-inner"><div><h2>Let's get those scratches fixed</h2><p>Get a free quote — our technicians will review the damage and walk you through your options. No pressure.</p></div><button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button></div></div>
+</div><!-- /scratch -->
+
+<!-- ═══════════════════════════════════════════ HEADLIGHT -->
+<div class="page" id="page-headlight">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span> / Headlight Restoration</div>
+      <h1>Headlight Restoration in Ball Ground, GA</h1>
+      <div class="hero-sub">Professional headlight restoration serving Ball Ground, Canton, Woodstock and North Georgia. Clear up cloudy, yellowed, oxidized headlights — improve appearance and safety.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-intro">
+    <div class="svc-intro-inner">
+      <div class="svc-body">
+        <h2>Cloudy headlights — restore, don't replace</h2>
+        <p>Over time, UV exposure, road debris, and environmental contaminants cause headlight lenses to become oxidized, yellowed, and cloudy. The result is a vehicle that looks older than it is — and headlights that project significantly less light than they should, reducing nighttime visibility and safety.</p>
+        <p>New headlight assemblies can cost $200–$600+ each. Professional restoration typically restores clarity at a fraction of that cost, often in under an hour.</p>
+        <h3>Benefits of headlight restoration</h3>
+        <p><strong>Improved safety</strong> — Cloudy headlights can reduce light output by 80% or more. Restoration dramatically improves your nighttime visibility and how visible your vehicle is to others.</p>
+        <p><strong>Better appearance</strong> — Clear headlights make a vehicle look newer and better-maintained. Cloudy headlights are often the first thing people notice about an aging vehicle.</p>
+        <p><strong>Increased value</strong> — Clean, clear headlights improve trade-in appeal and buyer perception.</p>
+        <p><strong>Cost savings</strong> — Restoration costs a fraction of replacement. For most vehicles, restoration is the smart choice unless the assembly is physically damaged.</p>
+        <h3>What affects restoration results?</h3>
+        <p>The degree of oxidation, the condition of the original coating, and whether the lenses have any cracks or deep scratches all affect restoration outcomes. Very severely damaged lenses may not restore to a completely clear condition, but most headlights see dramatic improvement. We'll give you an honest assessment before starting.</p>
+      </div>
+      <div>
+        <div class="svc-sidebar">
+          <h3>Headlight restoration includes:</h3>
+          <ul>
+            <li>Oxidation removal</li>
+            <li>Surface sanding &amp; polishing</li>
+            <li>UV-protective coating</li>
+            <li>Clarity restoration</li>
+            <li>Both headlights treated</li>
+            <li>Usually under 1 hour</li>
+            <li>Fraction of replacement cost</li>
+          </ul>
+          <div class="cta-box">
+            <p>Get a free quote online</p>
+            <button onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Common questions</div>
+      <h2>Headlight restoration FAQ</h2>
+      <div id="faq-headlight">
+        <div class="faq-item"><div class="faq-q">Is headlight restoration worth it?</div><div class="faq-a">In most cases, absolutely. Restoration costs far less than replacement and makes a noticeable difference in both appearance and nighttime safety. Unless the headlight assembly is cracked or physically damaged, restoration is almost always the better value.</div></div>
+        <div class="faq-item"><div class="faq-q">How long does headlight restoration take?</div><div class="faq-a">Most headlight restoration is completed in 45–90 minutes for both headlights.</div></div>
+        <div class="faq-item"><div class="faq-q">How long do restored headlights stay clear?</div><div class="faq-a">With a quality UV-protective coating applied after restoration, results typically last 2–3 years or longer depending on the vehicle's exposure to sunlight and weather.</div></div>
+        <div class="faq-item"><div class="faq-q">Can very badly yellowed headlights be restored?</div><div class="faq-a">Often yes, though severely oxidized lenses may not return to perfectly new clarity. In most cases, even heavily oxidized headlights show dramatic improvement after professional restoration.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-band"><div class="photo-band-inner"><div><h2>Ready to clear up those headlights?</h2><p>Get a free quote and our technicians will give you an honest assessment.</p></div><button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button></div></div>
+</div><!-- /headlight -->
+
+<!-- ═══════════════════════════════════════════ INTERIOR -->
+<div class="page" id="page-interior">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span> / Interior Repair</div>
+      <h1>Auto Interior Repair in Ball Ground, GA</h1>
+      <div class="hero-sub">Professional interior repair and restoration serving Ball Ground, Canton, Woodstock and North Georgia. Leather, vinyl, carpet, dashboards, and odor removal.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell</div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+        <button class="btn-outline">📞 Call (404) 966-7893</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-intro">
+    <div class="svc-intro-inner">
+      <div class="svc-body">
+        <h2>Interior repair — restore what you drive every day</h2>
+        <p>The inside of your vehicle is where you spend most of your time. Cracked leather, torn seats, stained carpet, worn dashboards, and persistent odors all reduce your enjoyment of the vehicle and hurt its resale value. KARS XPRESS provides professional interior repair services that restore the appearance of your cabin without the cost of full replacement.</p>
+        <h3>Interior services we provide</h3>
+        <p><strong>Leather seat repair</strong> — Cracked, torn, or worn leather seats restored using professional fillers, dyes, and conditioners that match the original color and texture.</p>
+        <p><strong>Vinyl repair</strong> — Tears, burns, and cracks in vinyl seats, door panels, and interior trim surfaces.</p>
+        <p><strong>Carpet &amp; stain removal</strong> — Deep staining from spills, pets, and daily use. We remove stains and restore carpet appearance.</p>
+        <p><strong>Dashboard repair</strong> — Cracked, faded, or damaged dashboard surfaces repaired and restored.</p>
+        <p><strong>Door panel restoration</strong> — Worn, scratched, or damaged door panel surfaces brought back to a clean appearance.</p>
+        <p><strong>Odor removal</strong> — Persistent odors from pets, smoke, mildew, and spills treated with professional-grade odor elimination — not just masked.</p>
+        <p><strong>Steering wheel repair</strong> — Worn or cracked leather and vinyl steering wheel surfaces restored.</p>
+        <h3>Repair vs. replacement</h3>
+        <p>Interior component replacement can be surprisingly expensive — a new leather seat cover installation can run $500–$1,500 per seat. Our repair process addresses the actual damaged area at significantly lower cost, often producing results that are difficult to distinguish from a new surface.</p>
+      </div>
+      <div>
+        <div class="svc-sidebar">
+          <h3>Interior repair includes:</h3>
+          <ul>
+            <li>Leather seat repair</li>
+            <li>Vinyl repair &amp; restoration</li>
+            <li>Carpet stain removal</li>
+            <li>Dashboard repair</li>
+            <li>Door panel restoration</li>
+            <li>Odor removal treatment</li>
+            <li>Steering wheel repair</li>
+          </ul>
+          <div class="cta-box">
+            <p>Get a free quote online</p>
+            <button onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-gray">
+    <div class="section-inner">
+      <div class="section-eyebrow">Common questions</div>
+      <h2>Interior repair FAQ</h2>
+      <div id="faq-interior">
+        <div class="faq-item"><div class="faq-q">Can cracked leather seats really be repaired?</div><div class="faq-a">Yes, in most cases. Our technicians use professional leather fillers and dyes that restore cracked, torn, or worn leather to a significantly improved condition. Deep cracks or heavily worn surfaces may not return to a perfectly new appearance, but the improvement is typically dramatic.</div></div>
+        <div class="faq-item"><div class="faq-q">Can you match the original color?</div><div class="faq-a">We use professional color-matching techniques for leather, vinyl, and fabric repairs. Most factory colors can be closely matched. We'll assess your specific situation when you bring the vehicle in or send photos.</div></div>
+        <div class="faq-item"><div class="faq-q">What causes odors that don't go away?</div><div class="faq-a">Persistent odors from pets, smoke, mildew, and spills are absorbed deep into carpet, foam padding, and headliner material. Masking odors with sprays only works temporarily. We use professional treatment methods that address the source of the odor.</div></div>
+        <div class="faq-item"><div class="faq-q">How long does interior repair take?</div><div class="faq-a">It depends on what's being repaired. Smaller repairs may be done in 1–2 hours. More comprehensive interior work may require a full day. We'll give you a realistic estimate when we assess the damage.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-band"><div class="photo-band-inner"><div><h2>Ready to restore your interior?</h2><p>Get a free quote and our technicians will recommend the right repair approach.</p></div><button class="btn-white" onclick="window.open('https://quotes.karsxpress.com/new-request','_blank')">Free Quote</button></div></div>
+</div><!-- /interior -->
+
+<!-- ═══════════════════════════════════════════ CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="svc-hero">
+    <div class="svc-hero-inner">
+      <h1>Get a Free Estimate</h1>
+      <div class="hero-sub">Our technicians review each vehicle individually and provide a custom quote based on the damage and work needed. No pressure, no runaround.</div>
+      <div class="svc-hero-cities">Serving Ball Ground · Canton · Woodstock · Jasper · Alpharetta · Cumming · Roswell · Acworth</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-form">
+          <h2>Send us your information</h2>
+          <p>Submit your request and our technicians will review your vehicle and provide a custom quote. You can also call us at (404) 966-7893.</p>
+          <div class="form-row"><label>Your name</label><input type="text" placeholder="First and last name"></div>
+          <div class="form-row"><label>Phone number</label><input type="tel" placeholder="(XXX) XXX-XXXX"></div>
+          <div class="form-row"><label>Email address</label><input type="email" placeholder="your@email.com"></div>
+          <div class="form-row"><label>Service needed</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Bumper repair</option>
+              <option>Wheel / rim repair</option>
+              <option>Dent repair (PDR)</option>
+              <option>Scratch &amp; paint repair</option>
+              <option>Headlight restoration</option>
+              <option>Interior repair</option>
+              <option>Multiple services</option>
+              <option>Not sure — need assessment</option>
+            </select>
+          </div>
+          <div class="form-row"><label>Your city</label><input type="text" placeholder="Canton, Woodstock, Alpharetta..."></div>
+          <div class="form-row"><label>Describe the damage (optional)</label><textarea placeholder="Tell us what happened and what we're looking at..."></textarea></div>
+          <button class="btn-primary" style="width:100%;padding:14px;font-size:14px" onclick="submitForm()">Send my request</button>
+          <div class="success-msg" id="success-msg">✓ Request received! Our technicians will review your vehicle and be in touch with a custom quote. You can also reach us at (404) 966-7893.</div>
+        </div>
+        <div class="contact-info">
+          <div class="info-card">
+            <h3>Contact &amp; location</h3>
+            <div class="info-row"><div class="info-icon">📍</div><p><strong>2775 Airport Drive</strong><br>Ball Ground, GA 30107</p></div>
+            <div class="info-row"><div class="info-icon">📞</div><p><strong>(404) 966-7893</strong><br>Call or text</p></div>
+            <div class="info-row"><div class="info-icon">✉️</div><p>karsreconshop@gmail.com</p></div>
+            <div class="info-row"><div class="info-icon">🕐</div><p><strong>Monday – Friday</strong><br>By appointment · Same-day often available</p></div>
+          </div>
+          <div class="steps-card">
+            <h3>How the estimate process works</h3>
+            <div class="step-row"><div class="step-num">1</div><p><strong>Text us photos</strong> of the damaged area from a few angles — (404) 966-7893</p></div>
+            <div class="step-row"><div class="step-num">2</div><p><strong>Our technicians review your vehicle</strong> and prepare a custom quote based on the damage and work needed</p></div>
+            <div class="step-row"><div class="step-num">3</div><p><strong>Schedule a time</strong> — same-day service is often available</p></div>
+            <div class="step-row"><div class="step-num">4</div><p><strong>Drop off your vehicle</strong> — most repairs are done while you wait</p></div>
+            <div class="step-row"><div class="step-num">5</div><p><strong>Pick it up looking great</strong> — quality work you can be proud of</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /contact -->
+
+<!-- FOOTER (shared) -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">KARS<span>XPRESS</span></div>
+        <p>Same-day cosmetic auto repair in Ball Ground, GA.<br>Serving North Georgia since 2011.</p>
+        <p style="margin-top:10px">2775 Airport Drive · Ball Ground, GA 30107</p>
+        <p>(404) 966-7893 · karsreconshop@gmail.com</p>
+        <p style="margin-top:6px">Mon–Fri · By appointment</p>
+      </div>
+      <div>
+        <h4 class="footer-col">Services</h4>
+        <div class="footer-links">
+          <a onclick="showPage('bumper')">Bumper repair</a>
+          <a onclick="showPage('wheel')">Wheel repair</a>
+          <a onclick="showPage('dent')">Dent repair</a>
+          <a onclick="showPage('scratch')">Scratch &amp; paint</a>
+          <a onclick="showPage('interior')">Interior repair</a>
+          <a onclick="showPage('headlight')">Headlight restoration</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-col">Service area</h4>
+        <div class="footer-links">
+          <a>Ball Ground, GA</a>
+          <a>Canton, GA</a>
+          <a>Woodstock, GA</a>
+          <a>Jasper, GA</a>
+          <a>Alpharetta, GA</a>
+          <a>Cumming, GA</a>
+          <a>Roswell, GA</a>
+          <a>Acworth, GA</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 KARS XPRESS · Ball Ground, GA · All rights reserved</p>
+      <p class="footer-kw">Bumper repair · Wheel repair · Dent repair · Scratch repair · Paint repair · Headlight restoration · Interior repair · North Georgia · Cherokee County</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  var el = document.getElementById('page-' + id);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  var navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  else document.getElementById('nav-home').classList.add('active');
+}
+
+function toggleMobile() {
+  var mn = document.getElementById('mobile-nav');
+  mn.style.display = mn.style.display === 'block' ? 'none' : 'block';
+}
+
+function submitForm() {
+  document.getElementById('success-msg').style.display = 'block';
+}
+
+document.querySelectorAll('.faq-item').forEach(function(item) {
+  item.querySelector('.faq-q').addEventListener('click', function() {
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
